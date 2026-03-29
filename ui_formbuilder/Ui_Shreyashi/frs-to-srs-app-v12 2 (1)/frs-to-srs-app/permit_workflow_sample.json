@@ -1,0 +1,126 @@
+{
+  "id": "permit_approval_workflow",
+  "name": "Building Permit & License Approval Workflow",
+  "description": "End-to-end workflow for building permits and occupancy license approval with site inspections",
+  "status": "Active",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "name": "Application Submission",
+      "role": "Applicant",
+      "action": "Submit",
+      "description": "Applicant submits building permit application with architectural plans and site documents"
+    },
+    {
+      "stepNumber": 2,
+      "name": "Preliminary Inspection",
+      "role": "Building Inspector",
+      "action": "Review",
+      "description": "Building inspector conducts preliminary site inspection and validates submitted plans"
+    },
+    {
+      "stepNumber": 3,
+      "name": "Technical Approval",
+      "role": "Chief Architect",
+      "action": "Approve",
+      "description": "Chief architect reviews plans for regulatory compliance with building codes"
+    },
+    {
+      "stepNumber": 4,
+      "name": "Environmental Clearance",
+      "role": "Environmental Officer",
+      "action": "Review",
+      "description": "Environmental officer checks environmental impact and pollution control compliance"
+    },
+    {
+      "stepNumber": 5,
+      "name": "Final Inspection",
+      "role": "Zonal Commissioner",
+      "action": "Approve",
+      "description": "Zonal commissioner conducts final inspection and grants permit approval"
+    },
+    {
+      "stepNumber": 6,
+      "name": "License Issuance",
+      "role": "Municipal Officer",
+      "action": "Issue",
+      "description": "Municipal officer issues official building permit and occupancy license"
+    }
+  ],
+  "roles": [
+    {
+      "id": "applicant",
+      "name": "Applicant",
+      "description": "Property owner or developer submitting permit application"
+    },
+    {
+      "id": "building_inspector",
+      "name": "Building Inspector",
+      "description": "Conducts site inspections and validates architectural compliance"
+    },
+    {
+      "id": "chief_architect",
+      "name": "Chief Architect",
+      "description": "Reviews designs and approves architectural plans"
+    },
+    {
+      "id": "env_officer",
+      "name": "Environmental Officer",
+      "description": "Verifies environmental compliance and clearances"
+    },
+    {
+      "id": "zonal_commissioner",
+      "name": "Zonal Commissioner",
+      "description": "Final approval authority for permit issuance"
+    },
+    {
+      "id": "municipal_officer",
+      "name": "Municipal Officer",
+      "description": "Issues official permits and licenses"
+    }
+  ],
+  "rules": [
+    {
+      "id": "site_requirement",
+      "name": "Site Possession Proof",
+      "description": "Applicant must provide proof of site possession or ownership",
+      "type": "validation"
+    },
+    {
+      "id": "plan_approval",
+      "name": "Plan Adherence Check",
+      "description": "Construction must strictly adhere to approved architectural plans",
+      "type": "validation"
+    },
+    {
+      "id": "zoning_compliance",
+      "name": "Zoning Regulation Compliance",
+      "description": "Project location and usage must comply with zoning regulations",
+      "type": "validation"
+    },
+    {
+      "id": "environmental_compliance",
+      "name": "Environmental Compliance",
+      "description": "Project must comply with environmental protection standards",
+      "type": "validation"
+    },
+    {
+      "id": "public_hearing",
+      "name": "Public Hearing if Required",
+      "description": "Public hearing may be required for large commercial projects",
+      "type": "validation"
+    },
+    {
+      "id": "rejection_with_query",
+      "name": "Rejection with Specific Queries",
+      "description": "Permission denied cases sent back to applicant with specific issues to resolve",
+      "type": "escalation"
+    },
+    {
+      "id": "auto_appeal_workflow",
+      "name": "Auto Route to Appeal Officer",
+      "description": "Rejected applications automatically routed to appeal officer for review",
+      "type": "routing"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "loan_approval_workflow",
+  "name": "Loan Processing & Approval Workflow",
+  "description": "Complete loan application workflow with credit assessment, document verification and approval stages",
+  "status": "Active",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "name": "Loan Application",
+      "role": "Applicant",
+      "action": "Submit",
+      "description": "Applicant submits loan application with personal details, employment, and collateral information"
+    },
+    {
+      "stepNumber": 2,
+      "name": "Document Verification",
+      "role": "Loan Officer",
+      "action": "Review",
+      "description": "Loan officer verifies identity, income documents, and collateral valuation reports"
+    },
+    {
+      "stepNumber": 3,
+      "name": "Credit Assessment",
+      "role": "Credit Analyst",
+      "action": "Evaluate",
+      "description": "Credit analyst conducts credit report analysis and risk assessment of applicant"
+    },
+    {
+      "stepNumber": 4,
+      "name": "Management Approval",
+      "role": "Loan Manager",
+      "action": "Approve",
+      "description": "Loan manager reviews analyst recommendation and approves based on risk profile"
+    },
+    {
+      "stepNumber": 5,
+      "name": "Legal Review",
+      "role": "Legal Advisor",
+      "action": "Review",
+      "description": "Legal advisor verifies loan agreement compliance and ensures document legality"
+    },
+    {
+      "stepNumber": 6,
+      "name": "Disbursal Processing",
+      "role": "Finance Department",
+      "action": "Process",
+      "description": "Finance department processes loan disbursal and sends fund confirmation"
+    }
+  ],
+  "roles": [
+    {
+      "id": "applicant",
+      "name": "Applicant",
+      "description": "Loan applicant seeking financial assistance"
+    },
+    {
+      "id": "loan_officer",
+      "name": "Loan Officer",
+      "description": "Verifies applicant documents and collects additional information"
+    },
+    {
+      "id": "credit_analyst",
+      "name": "Credit Analyst",
+      "description": "Assesses creditworthiness and evaluates default risk"
+    },
+    {
+      "id": "loan_manager",
+      "name": "Loan Manager",
+      "description": "Makes final approval decision based on risk analysis"
+    },
+    {
+      "id": "legal_advisor",
+      "name": "Legal Advisor",
+      "description": "Ensures legal compliance and document validity"
+    },
+    {
+      "id": "finance_dept",
+      "name": "Finance Department",
+      "description": "Processes loan disbursal and financial transactions"
+    }
+  ],
+  "rules": [
+    {
+      "id": "income_verification",
+      "name": "Income Verification",
+      "description": "Applicant must provide verified income documents for last 2 years",
+      "type": "validation"
+    },
+    {
+      "id": "credit_score",
+      "name": "Minimum Credit Score",
+      "description": "Applicant credit score must be above 650 for standard loans",
+      "type": "validation"
+    },
+    {
+      "id": "collateral_value",
+      "name": "Collateral Value Check",
+      "description": "Collateral value must be at least 120% of loan amount",
+      "type": "validation"
+    },
+    {
+      "id": "debt_ratio",
+      "name": "Debt to Income Ratio",
+      "description": "Monthly debt obligations should not exceed 40% of monthly income",
+      "type": "validation"
+    },
+    {
+      "id": "employment_verification",
+      "name": "Employment Verification",
+      "description": "Applicant must have minimum 2 years employment history",
+      "type": "validation"
+    },
+    {
+      "id": "rejection_process",
+      "name": "Rejection & Appeal Process",
+      "description": "Rejected applications automatically trigger appeal notification and enable reapplication",
+      "type": "escalation"
+    },
+    {
+      "id": "auto_fund_routing",
+      "name": "Auto Fund Routing",
+      "description": "Approved loans automatically routed to disbursement queue",
+      "type": "routing"
+    }
+  ]
+}

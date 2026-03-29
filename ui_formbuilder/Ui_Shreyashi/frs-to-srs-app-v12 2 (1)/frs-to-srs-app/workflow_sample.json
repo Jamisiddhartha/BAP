@@ -1,0 +1,84 @@
+{
+  "id": "bap_workflow_investor_application",
+  "name": "BAP Investor Application Workflow",
+  "description": "Complete workflow for BAP investor form submission with multi-level approvals",
+  "status": "Active",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "name": "Submit Application",
+      "role": "Investor",
+      "action": "Submit",
+      "description": "Investor submits the complete application form with all required documents"
+    },
+    {
+      "stepNumber": 2,
+      "name": "Document Verification",
+      "role": "Nodal Officer",
+      "action": "Review",
+      "description": "Nodal officer verifies all submitted documents and cross-checks with master data"
+    },
+    {
+      "stepNumber": 3,
+      "name": "District Level Review",
+      "role": "District Level Verifier",
+      "action": "Approve",
+      "description": "District level verifier conducts field inspection and technical review of project"
+    },
+    {
+      "stepNumber": 4,
+      "name": "Final Approval",
+      "role": "Joint Director",
+      "action": "Approve",
+      "description": "Joint Director grants final approval and generates the Government Order"
+    }
+  ],
+  "roles": [
+    {
+      "id": "investor",
+      "name": "Investor",
+      "description": "Industrial unit investor submitting the application"
+    },
+    {
+      "id": "nodal_officer",
+      "name": "Nodal Officer",
+      "description": "State-level nodal officer managing workflow"
+    },
+    {
+      "id": "district_verifier",
+      "name": "District Level Verifier",
+      "description": "District level authority conducting verifications"
+    },
+    {
+      "id": "joint_director",
+      "name": "Joint Director",
+      "description": "Final approval authority"
+    }
+  ],
+  "rules": [
+    {
+      "id": "doc_validation_rule",
+      "name": "Mandatory Documents Check",
+      "description": "All mandatory documents must be uploaded before submission",
+      "type": "validation"
+    },
+    {
+      "id": "size_validation_rule",
+      "name": "Project Size Validation",
+      "description": "Project size must be within defined limits for the selected category",
+      "type": "validation"
+    },
+    {
+      "id": "escalation_rule",
+      "name": "Escalation on Rejection",
+      "description": "If rejected, application escalates back to investor with specific query",
+      "type": "escalation"
+    },
+    {
+      "id": "auto_assign_rule",
+      "name": "Auto Assignment to Districts",
+      "description": "Automatically assigns to concerned district office based on jurisdiction",
+      "type": "routing"
+    }
+  ]
+}

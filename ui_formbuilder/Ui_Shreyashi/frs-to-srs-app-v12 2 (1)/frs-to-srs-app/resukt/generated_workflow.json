@@ -1,0 +1,91 @@
+{
+  "id": "workflow_591.0_auto",
+  "name": "Combined Application Form (CAF) - Auto Generated Workflow",
+  "description": "Automatic workflow generated for Combined Application Form (CAF) (Service ID: 591.0)",
+  "status": "Active",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "name": "Application Submission",
+      "role": "Applicant",
+      "action": "Submit",
+      "description": "Applicant submits the Combined Application Form (CAF) with all required information and documents"
+    },
+    {
+      "stepNumber": 2,
+      "name": "Document Verification",
+      "role": "Document Verifier",
+      "action": "Review",
+      "description": "Document verifier reviews and validates all submitted documents and information against requirements"
+    },
+    {
+      "stepNumber": 3,
+      "name": "Technical Assessment",
+      "role": "Technical Officer",
+      "action": "Evaluate",
+      "description": "Technical officer evaluates Company Details details and validates technical compliance"
+    },
+    {
+      "stepNumber": 4,
+      "name": "Final Approval",
+      "role": "Approver",
+      "action": "Approve",
+      "description": "Approver reviews and grants final approval for the application"
+    },
+    {
+      "stepNumber": 5,
+      "name": "Applicant Notification",
+      "role": "Applicant",
+      "action": "View",
+      "description": "Applicant receives approval notification and can download authorization documents"
+    }
+  ],
+  "roles": [
+    {
+      "id": "applicant",
+      "name": "Applicant",
+      "description": "Submits the application with all required information"
+    },
+    {
+      "id": "doc_verifier",
+      "name": "Document Verifier",
+      "description": "Verifies authenticity and completeness of submitted documents"
+    },
+    {
+      "id": "tech_officer",
+      "name": "Technical Officer",
+      "description": "Evaluates technical feasibility and regulatory compliance"
+    },
+    {
+      "id": "approver",
+      "name": "Approver",
+      "description": "Final authority for approval decision"
+    }
+  ],
+  "rules": [
+    {
+      "id": "mandatory_docs_rule",
+      "name": "Mandatory Documents Validation",
+      "description": "All mandatory documents must be uploaded and verified before submission",
+      "type": "validation"
+    },
+    {
+      "id": "form_completion_rule",
+      "name": "Form Completion Check",
+      "description": "All 15 form categories and required fields must be completed",
+      "type": "validation"
+    },
+    {
+      "id": "escalation_rule",
+      "name": "Escalation on Rejection",
+      "description": "If rejected, application escalates back to applicant with specific requirements",
+      "type": "escalation"
+    },
+    {
+      "id": "auto_routing_rule",
+      "name": "Auto Routing",
+      "description": "Application automatically routes to appropriate department based on form type",
+      "type": "routing"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "vendor_onboarding_workflow",
+  "name": "Vendor Onboarding & Compliance Workflow",
+  "description": "Complete vendor registration and compliance verification workflow with multi-stage reviews",
+  "status": "Active",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "name": "Vendor Registration",
+      "role": "Vendor",
+      "action": "Submit",
+      "description": "Vendor submits registration form with company details, tax identification, and banking information"
+    },
+    {
+      "stepNumber": 2,
+      "name": "Document Validation",
+      "role": "Compliance Officer",
+      "action": "Review",
+      "description": "Compliance officer reviews submitted documents including GST certificate, PAN, and bank verification"
+    },
+    {
+      "stepNumber": 3,
+      "name": "Financial Review",
+      "role": "Finance Manager",
+      "action": "Approve",
+      "description": "Finance manager evaluates financial stability, credit rating, and payment history"
+    },
+    {
+      "stepNumber": 4,
+      "name": "Vendor Approval",
+      "role": "Procurement Lead",
+      "action": "Approve",
+      "description": "Procurement lead grants final approval and assigns vendor code"
+    },
+    {
+      "stepNumber": 5,
+      "name": "System Activation",
+      "role": "System Administrator",
+      "action": "Activate",
+      "description": "System administrator activates vendor in procurement system and sends credentials"
+    }
+  ],
+  "roles": [
+    {
+      "id": "vendor",
+      "name": "Vendor",
+      "description": "Third-party vendor registering for business partnership"
+    },
+    {
+      "id": "compliance_officer",
+      "name": "Compliance Officer",
+      "description": "Verifies regulatory compliance and document authenticity"
+    },
+    {
+      "id": "finance_manager",
+      "name": "Finance Manager",
+      "description": "Evaluates financial credentials and payment terms"
+    },
+    {
+      "id": "procurement_lead",
+      "name": "Procurement Lead",
+      "description": "Final approval authority for vendor eligibility"
+    },
+    {
+      "id": "sys_admin",
+      "name": "System Administrator",
+      "description": "Manages system access and vendor account activation"
+    }
+  ],
+  "rules": [
+    {
+      "id": "gst_validation",
+      "name": "GST Registration Check",
+      "description": "GST certificate must be valid and match company PAN",
+      "type": "validation"
+    },
+    {
+      "id": "pan_validation",
+      "name": "PAN Verification",
+      "description": "PAN must be active and not blacklisted",
+      "type": "validation"
+    },
+    {
+      "id": "financial_threshold",
+      "name": "Minimum Financial Threshold",
+      "description": "Vendor must have minimum annual turnover of Rs. 10 lakhs",
+      "type": "validation"
+    },
+    {
+      "id": "bank_verification",
+      "name": "Bank Account Verification",
+      "description": "Bank account details must be verified as active and valid",
+      "type": "validation"
+    },
+    {
+      "id": "rejection_escalation",
+      "name": "Rejection Escalation",
+      "description": "If rejected, escalate to compliance head for final review before vendor rejection",
+      "type": "escalation"
+    },
+    {
+      "id": "auto_code_generation",
+      "name": "Auto Vendor Code Generation",
+      "description": "System automatically generates unique vendor code upon final approval",
+      "type": "routing"
+    }
+  ]
+}
